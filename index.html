@@ -308,8 +308,8 @@ function rotaView(){
     const e=S.cells[d]?.[p.id];let inner;
     if(e&&isT(e.v)){n++;inner=`<span class="t" style="--c:${colOf(e.v)}">${fmtT(e.v)}</span>`}
     else if(e?.v=='hol')inner=`<span class="hol">${T('hol')}</span>`;
-    else inner=`<span class="x ${e?.m?'r':''}">×</span>`;
-    return`<td class="${cls}"><button class="cell ${e?.m?'m':''}" data-d="${d}" data-p="${p.id}" aria-label="${esc(p.name)} ${d}">${inner}</button></td>`}).join('')+`<td class="cnt">${n||''}</td></tr>`}
+    else inner=`<span class="x">×</span>`;
+    return`<td class="${cls}"><button class="cell ${e?.m&&isT(e.v)?'m':''}" data-d="${d}" data-p="${p.id}" aria-label="${esc(p.name)} ${d}">${inner}</button></td>`}).join('')+`<td class="cnt">${n||''}</td></tr>`}
   if(filled&&g)h+=`<tr class="gap"><th class="nm">${T('still')}<small>${T('tapFix')}</small></th>${gaps.map((x,i)=>`<td>${x.length?`<button class="gapb" data-gap="${dates[i]}">${x.map(s=>`<span class="need"><b>${fmtT(s.t)}</b>${s.n>1?s.n+' × ':''}${s.a=='A'?T('A'):T(s.a)}</span>`).join('')}</button>`:''}</td>`).join('')}<td></td></tr>`;
   h+='</tbody></table></div></div>'}
  h+=`<div class="legend"><span><span class="dot"></span>${T('legendM')}</span>${W.some(w=>[...Array(7)].some((_,i)=>missing(ds(addD(pd(w),i))).length&&working(ds(addD(pd(w),i))).length))?`<span>${T('legendG')}</span>`:''}</div>`;
@@ -407,7 +407,7 @@ function draw(w,style){
   dates.forEach((d,i)=>{x.fillText(DC[S.lang][i],nW+cW*i+8,19);x.fillText(String(pd(d).getDate()),nW+cW*i+8,45)});
   ppl.forEach((p,r)=>{const Y=hH+rH*r+rH/2+1;x.fillStyle='#000';x.fillText(p.name,8,Y);
    dates.forEach((d,i)=>{const e=val(d,p);let t='X';if(!isClosed(d)&&e){if(isT(e.v))t=fmtT(e.v);else if(e.v=='hol')t='Hol'}
-    x.fillStyle=e?.m&&!isClosed(d)?'#e00000':'#000';x.fillText(t,nW+cW*i+10,Y)})});
+    x.fillStyle=e?.m&&isT(e.v)&&!isClosed(d)?'#e00000':'#000';x.fillText(t,nW+cW*i+10,Y)})});
   return c}
  const F='Figtree, system-ui, sans-serif',P=30,nW=150,cW=94,tH=112,hH=64,rH=44,used=[...new Set(dates.flatMap(d=>isClosed(d)?[]:working(d).map(([,e])=>e.v)))].sort(),lH=used.length?70:20;
  const W=P*2+nW+cW*7,y0=tH+22,H=y0+hH+rH*ppl.length+lH+P;
