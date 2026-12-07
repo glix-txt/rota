@@ -96,9 +96,20 @@ table{border-collapse:collapse;width:100%}
 .m::after{content:"";position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--red)}
 .x{color:#d6c7b3;font-size:18px}.x.r{color:var(--red)}
 .hol{font-size:13px;font-weight:600;color:var(--mute);background:var(--soft);padding:3px 8px;border-radius:8px}
-.gap td,.gap th{height:40px;background:var(--rs);border-bottom:0}
-.gap th{color:var(--red);font-size:14px;background:var(--rs)}
-.gap td{color:var(--red);font-size:13px;font-weight:600;line-height:1.25;padding:4px 2px}
+.gap td,.gap th{background:var(--rs);border-bottom:0;height:auto}
+.gap th{color:var(--red);font-size:14px;background:var(--rs);line-height:1.2;padding:8px 12px 8px 16px}
+.gap th small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.gap td{padding:6px 3px;vertical-align:top}
+.gapb{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:2px 0;border-radius:8px}
+.gapb:hover .need{border-color:var(--red)}.gapb:focus-visible{outline:2px solid var(--red)}
+.need{display:block;background:#fff;border:1px solid #efc3bb;color:var(--red);border-radius:8px;padding:2px 7px;font-size:12px;font-weight:600;line-height:1.25;white-space:nowrap}
+.need b{display:block;font-size:15px;font-weight:800}
+.gh{display:flex;align-items:baseline;gap:8px;margin:18px 0 6px;font-size:17px}.gh:first-of-type{margin-top:4px}
+.gh b{font-size:22px;color:var(--red)}
+.cand{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);min-height:52px}
+.cand span{flex:1}.cand small{display:block;color:var(--mute);font-size:13px}
+.cand button{min-height:40px;padding:6px 16px}
+.nobody{color:var(--mute);font-size:15px;margin:4px 0 0}
 .empty{margin-top:24px;border:1.5px dashed var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--mute);font-size:17px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;font-size:14px;color:var(--mute)}
 .legend .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:4px;vertical-align:1px}
@@ -181,17 +192,17 @@ details textarea{width:100%;height:110px;font-size:13px;font-family:ui-monospace
 <script>
 {
 const I={
-en:{rota:'Rota',setup:'Set-up',fill:'Fill rota',allOk:'All covered',toFill:n=>n+' still to fill',notYet:'Not filled yet',still:'Still to fill',days:'Days',closed:'Closed',share:'Share',
+en:{rota:'Rota',setup:'Set-up',fill:'Fill rota',allOk:'All covered',toFill:n=>n+' still to fill',notYet:'Not filled yet',still:'Still needed',tapFix:'tap to fix',needMore:n=>n==1?'1 more person':`${n} more people`,inArea:a=>({K:'in the kitchen',F:'at the front',A:'anyone'})[a],freeNow:'free that day',busyMax:(n,m)=>`already on ${n} of ${m} days this week`,notDay:d=>`doesn’t usually work ${d}`,dayOff:'has the day off',addIt:'Add',askThese:'Everyone free is already on. These people could do it if you ask them:',nobody:'Nobody else can do this. Add someone in Set-up, or ask someone to swap.',days:'Days',closed:'Closed',share:'Share',
 hint:'Tap any box to change it, a date to close that day, or a name to edit that person.',brandSub:'Artisan Bakery · Staff rota',removed:n=>`${n} removed.`,sample:'Sample team — put your real team in Set-up.',empty:m=>`Press “Fill rota” and the whole of ${m} is done for you.`,
-done:(m,g)=>`${m} filled.`+(g?` ${g} still to fill.`:' Every shift covered.'),undo:'Undo',legendM:'changed by hand — kept when you fill again',legendG:'Red row: a start time nobody could cover',
+done:(m,g)=>`${m} filled.`+(g?` ${g} still to fill.`:' Every shift covered.'),undo:'Undo',legendM:'changed by hand — kept when you fill again',legendG:'Red row: start times nobody could cover — tap it to see who could',
 off:'Day off',hol:'Holiday',auto:'Let Fill rota decide',other:'Other time',notUsual:(n,d)=>`${n} doesn’t usually work on ${d}.`,dayClosedQ:'Closed this day?',dayClosedSub:'Nobody is put on a closed day.',markClosed:'Close this day',markOpen:'Open this day',
 team:'Your team',teamSub:'Tap someone to change their details. Anyone with a fixed shift never needs to send availability.',addP:'+ Add someone',name:'Name',worksIn:'Works in',K:'Kitchen',F:'Front',B:'Both',A:'Anyone',canDays:'Can work on',maxDays:'Most days a week',always:'Always works',none:'No',at:'at',remove:'Remove',sure:'Tap again to remove',newP:'New person',anyDay:'any day',upTo:n=>`up to ${n} day${n==1?'':'s'}`,
 open:'When you’re open',openSub:'For each day: what time people start, and how many you need.',openD:'Open',addT:'+ Add a start time',copyAll:'Copy this day to all open days',closedTxt:'Closed all day.',
 lang:'Language',backup:'Backup',backupSub:'Copy this text somewhere safe to keep your set-up, or paste one in to bring it back.',copy:'Copy',copied:'Copied',load:'Bring back',reset:'Start again with the sample team',bad:'That backup could not be read.',
 shareT:'Share this week',classic:'Classic',colour:'Colour',copyPic:'Copy picture',copyTxt:'Copy as text',shareHint:'Press and hold the picture (or right-click) to save it, or take a screenshot, then send it to the group.',noClip:'Copying isn’t allowed here — take a screenshot instead.',close:'Close',startTimes:'Start times'},
-es:{rota:'Horario',setup:'Ajustes',fill:'Armar horario',allOk:'Todo cubierto',toFill:n=>`Faltan ${n}`,notYet:'Sin armar',still:'Falta cubrir',days:'Días',closed:'Cerrado',share:'Compartir',
+es:{rota:'Horario',setup:'Ajustes',fill:'Armar horario',allOk:'Todo cubierto',toFill:n=>`Faltan ${n}`,notYet:'Sin armar',still:'Falta gente',tapFix:'tocar para arreglar',needMore:n=>n==1?'1 persona más':`${n} personas más`,inArea:a=>({K:'en cocina',F:'en sala',A:'cualquiera'})[a],freeNow:'libre ese día',busyMax:(n,m)=>`ya tiene ${n} de ${m} días esta semana`,notDay:d=>`no suele trabajar ${d}`,dayOff:'tiene el día libre',addIt:'Agregar',askThese:'Toda la gente libre ya está puesta. Estas personas podrían si se les pregunta:',nobody:'Nadie más puede cubrirlo. Agregar a alguien en Ajustes o pedir un cambio.',days:'Días',closed:'Cerrado',share:'Compartir',
 hint:'Tocar una casilla para cambiarla, una fecha para cerrar ese día, o un nombre para editar a esa persona.',brandSub:'Artisan Bakery · Horario del equipo',removed:n=>`Se quitó a ${n}.`,sample:'Equipo de ejemplo: cargar el equipo real en Ajustes.',empty:m=>`Tocar “Armar horario” y se arma todo ${m}.`,
-done:(m,g)=>`${m} listo.`+(g?` Faltan cubrir ${g}.`:' Todos los turnos cubiertos.'),undo:'Deshacer',legendM:'cambiado a mano: se mantiene al volver a armar',legendG:'Fila roja: una hora de entrada que nadie pudo cubrir',
+done:(m,g)=>`${m} listo.`+(g?` Faltan cubrir ${g}.`:' Todos los turnos cubiertos.'),undo:'Deshacer',legendM:'cambiado a mano: se mantiene al volver a armar',legendG:'Fila roja: horas que nadie pudo cubrir. Tocarla para ver quién podría',
 off:'Libre',hol:'Vacaciones',auto:'Que lo decida Armar horario',other:'Otra hora',notUsual:(n,d)=>`${n} no suele trabajar ${d}.`,dayClosedQ:'¿Cerrado este día?',dayClosedSub:'Nadie trabaja un día cerrado.',markClosed:'Cerrar este día',markOpen:'Abrir este día',
 team:'El equipo',teamSub:'Tocar a alguien para cambiar sus datos. Quien tiene turno fijo nunca necesita mandar su disponibilidad.',addP:'+ Agregar a alguien',name:'Nombre',worksIn:'Trabaja en',K:'Cocina',F:'Sala',B:'Ambas',A:'Cualquiera',canDays:'Puede trabajar',maxDays:'Máximo de días por semana',always:'Siempre trabaja',none:'No',at:'a las',remove:'Quitar',sure:'Tocar otra vez para quitar',newP:'Persona nueva',anyDay:'cualquier día',upTo:n=>`hasta ${n} día${n==1?'':'s'}`,
 open:'Cuándo abren',openSub:'Para cada día: a qué hora entra la gente y cuántas personas hacen falta.',openD:'Abierto',addT:'+ Agregar hora de entrada',copyAll:'Copiar este día a todos los abiertos',closedTxt:'Cerrado todo el día.',
@@ -297,9 +308,9 @@ function rotaView(){
     else if(e?.v=='hol')inner=`<span class="hol">${T('hol')}</span>`;
     else inner=`<span class="x ${e?.m?'r':''}">×</span>`;
     return`<td class="${cls}"><button class="cell ${e?.m?'m':''}" data-d="${d}" data-p="${p.id}" aria-label="${esc(p.name)} ${d}">${inner}</button></td>`}).join('')+`<td class="cnt">${n||''}</td></tr>`}
-  if(filled&&g)h+=`<tr class="gap"><th class="nm">${T('still')}</th>${gaps.map(x=>`<td>${x.map(s=>(s.n>1?s.n+'× ':'')+fmtT(s.t)+(s.a!='A'?' '+T(s.a)[0]:'')).join('<br>')}</td>`).join('')}<td></td></tr>`;
+  if(filled&&g)h+=`<tr class="gap"><th class="nm">${T('still')}<small>${T('tapFix')}</small></th>${gaps.map((x,i)=>`<td>${x.length?`<button class="gapb" data-gap="${dates[i]}">${x.map(s=>`<span class="need"><b>${fmtT(s.t)}</b>${s.n>1?s.n+' × ':''}${s.a=='A'?T('A'):T(s.a)}</span>`).join('')}</button>`:''}</td>`).join('')}<td></td></tr>`;
   h+='</tbody></table></div></div>'}
- h+=`<div class="legend"><span><span class="dot"></span>${T('legendM')}</span></div>`;
+ h+=`<div class="legend"><span><span class="dot"></span>${T('legendM')}</span>${W.some(w=>[...Array(7)].some((_,i)=>missing(ds(addD(pd(w),i))).length&&working(ds(addD(pd(w),i))).length))?`<span>${T('legendG')}</span>`:''}</div>`;
  $('#vRota').innerHTML=h;
 }
 
@@ -351,6 +362,23 @@ function editCell(d,id){
  const set=v=>{S.cells[d]??={};if(v)S.cells[d][id]={v,m:1};else delete S.cells[d][id];save();shut();render()};
  $('#ov').onclick=ev=>{const b=ev.target.closest('[data-set]');if(b)return set(b.dataset.set);if(ev.target.matches('.ov,[data-x]'))shut()};
  $('#othT').onchange=ev=>ev.target.value&&set(ev.target.value);
+}
+function fixGap(d){
+ const x=pd(d),w=wd(x),wk0=mon(x),miss=missing(d);
+ if(!miss.length){shut();render();return}
+ const wkCount=id=>[...Array(7)].reduce((n,_,i)=>{const e=S.cells[ds(addD(pd(wk0),i))]?.[id];return n+(e&&isT(e.v)?1:0)},0);
+ let h=`<h2>${T('still')}</h2><p class="sub">${DN[S.lang][w]} ${x.getDate()} ${shortMon(x)}</p>`;
+ miss.forEach((s,j)=>{
+  const c=S.people.filter(p=>compat(p,s.a)&&!(S.cells[d]?.[p.id]&&(isT(S.cells[d][p.id].v)||S.cells[d][p.id].v=='hol'))).map(p=>{const e=S.cells[d]?.[p.id],n=wkCount(p.id);
+   const why=e?.v=='off'?T('dayOff'):!p.days.includes(w)?T('notDay')(DL[S.lang][w]):n>=p.max?T('busyMax')(n,p.max):'';
+   return{p,why,rank:(why?1:0)+(n>=p.max?.5:0)+n*.01}}).sort((a,b)=>a.rank-b.rank);
+  h+=`<div class="gh"><b>${fmtT(s.t)}</b><span>${T('needMore')(s.n)} ${s.a=='A'?'':T('inArea')(s.a)}</span></div>`+(c.length&&c.every(o=>o.why)?`<p class="nobody" style="margin:0 0 6px">${T('askThese')}</p>`:'');
+  h+=c.length?c.map(o=>`<div class="cand"><span>${esc(o.p.name)}<small>${o.why?esc(o.why):T('freeNow')}</small></span><button class="${o.why?'':'pri'}" data-pick="${o.p.id}" data-j="${j}">${T('addIt')}</button></div>`).join(''):`<p class="nobody">${T('nobody')}</p>`;
+ });
+ ov({html:h+`<div class="acts"><button class="pri" data-x>${T('close')}</button></div>`});
+ $('#ov').onclick=ev=>{const b=ev.target.closest('[data-pick]');
+  if(b){const s=miss[+b.dataset.j];S.cells[d]??={};S.cells[d][b.dataset.pick]={v:s.t,a:s.a=='A'?undefined:s.a,m:1};save();render();fixGap(d);return}
+  if(ev.target.matches('.ov,[data-x]'))shut()};
 }
 function editDay(d){
  const x=pd(d),c=isClosed(d);
@@ -434,6 +462,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape')shut()});
 $('#vRota').onclick=e=>{
  const c=e.target.closest('.cell');if(c)return editCell(c.dataset.d,c.dataset.p);
  const d=e.target.closest('[data-day]');if(d)return editDay(d.dataset.day);
+ const gp=e.target.closest('[data-gap]');if(gp)return fixGap(gp.dataset.gap);
  const s=e.target.closest('[data-share]');if(s)return share(s.dataset.share);
  const ed=e.target.closest('[data-edit]');if(ed){view='setup';openP=ed.dataset.edit;render();document.querySelector(`[data-pid="${openP}"]`)?.scrollIntoView({block:'center'})}};
 const touched=()=>{S.sample=false;save()};
